@@ -1,0 +1,26 @@
+
+Document frequency lookup: for a given term, how many documents contain it at all (not total occurrences, just count of distinct docs). 
+just len(inverted_index[term]), since index maps term {doc_id: count}.
+
+IDF (Inverse Document Frequency) a function that takes a term and returns a score: 
+rare terms across the corpus get a high score, common terms get a low score. This is a signal that states how informative a word is
+
+IDF(word) = log(total number of documents / number of documents containing that word)
+
+
+Document lengths — for BM25 specifically, you need to know each document's total token count (not just term counts).
+This is something to compute once, during indexing, and store alongside your index — you likely need to add this if you haven't already,
+since your current index structure (word → doc_id → count) doesn't capture total document length anywhere.
+
+    
+
+Ranking formula for BM25: 
+{\displaystyle {\text{score}}(D,Q)=\sum _{i=1}^{n}{\text{IDF}}(q_{i})\cdot 
+{\frac {f(q_{i},D)\cdot (k_{1}+1)}{f(q_{i},D)+k_{1}\cdot \left(1-b+b\cdot {\frac {|D|}{\text{avgdl}}}\right)}}}
+
+ki = 1.7
+b = 0.75
+breakdown:
+                (number of times word appears in given document) * (2.5)
+IDF(keyword)  *  ---------------------------------------------------------------------------------------------------------
+                ((number of times word appears in given document) + 1.7)*(|length of document|/average length of documents)

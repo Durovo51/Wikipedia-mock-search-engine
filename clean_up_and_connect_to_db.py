@@ -12,11 +12,12 @@ def dump_to_sqlite(dump_path, db_path, limit):
     c = conn.cursor()
     conn.execute("""
                  CREATE TABLE IF NOT EXISTS documents (
-                     doc_id INTEGER PRIMARY KEY,
+                     doc_id INTEGER PRIMARY KEY AUTOINCREMENT,
                      title TEXT,
                      text TEXT
                  )
                  """)
+    
 
     dump = mwxml.Dump.from_file(bz2.open(dump_path, "rb"))
     count = 0
