@@ -25,7 +25,7 @@ def IDF(term):
     
 avg_doc_length = sum(doc_lengths.values()) / len(doc_lengths)   
     
-def mm25_ranking(search_terms, document, k1 = 1.5, b = 0.75):
+def bm25_ranking(search_terms, document, k1 = 1.5, b = 0.75):
     score = 0.0
     if not search_terms:
         return 0.0
@@ -40,4 +40,4 @@ def mm25_ranking(search_terms, document, k1 = 1.5, b = 0.75):
     return score
 
 print(IDF("english"))
-print(mm25_ranking(["english"], 6415))
+print(bm25_ranking(["english"], 6415))
