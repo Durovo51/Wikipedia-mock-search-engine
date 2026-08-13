@@ -3,12 +3,16 @@ from nltk.stem import PorterStemmer
 import string
 from nltk.corpus import stopwords
 import nltk
+from nltk.corpus import stopwords
 
+try:
+    stop_words = set(stopwords.words('english'))
+except LookupError:
+    nltk.download('stopwords')
+    stop_words = set(stopwords.words('english'))
 
-#python3 inverted_index.py
 
 stemmer = PorterStemmer()
-stop_words = set(stopwords.words('english'))
 punc_table = str.maketrans("", "", string.punctuation)
 markup_language = ["thumb", "thumbnail", "right", "left", "thumb",]
 
