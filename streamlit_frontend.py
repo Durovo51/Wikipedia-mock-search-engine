@@ -2,6 +2,7 @@ import streamlit as st
 import sqlite3
 import pandas as pd
 import searching
+import time
 
 @st.cache_resource
 def get_db_connection():
@@ -31,6 +32,7 @@ def get_bm25_results(query):
     return pd.DataFrame(rows)
 
 def get_naive_results(query):
+    t0_naive = time.perf_counter()
     sql = """
         SELECT doc_id, title, text 
         FROM documents 
@@ -38,7 +40,11 @@ def get_naive_results(query):
         LIMIT 10
     """
     pattern = f"%{query}%"
-    return pd.read_sql_query(sql, conn, params=(pattern, pattern))
+    valueToReturn = pd.read_sql_query(sql, conn, params=(pattern, pattern)) #Like this to acurately measure run time
+    t1_naive = time.perf_counter()
+    naive_ms = (t1_naive - t0_naive) * 1000
+    print(f"Naive Search took {naive_ms:.2f} ms")
+    return valueToReturn
 
 
 if search_query:
