@@ -3,4 +3,3 @@ pandas
 nltk
 mwxml
 mwparserfromhell
-time
